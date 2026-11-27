@@ -1,0 +1,12 @@
+rules_version = '2';
+
+// Règles minimales : seuls les clients authentifiés (Authentification anonyme
+// Firebase) peuvent lire/écrire. Les codes PIN sont vérifiés côté client :
+// ce dispositif convient à une équipe de confiance, pas à des données sensibles.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
